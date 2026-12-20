@@ -1,0 +1,293 @@
+<!-- ... existing code ... -->
+  <a class="bt zap" aria-label="Falar no WhatsApp" href="https://wa.me/5519986014735?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20START%20e%20quero%20conversar." target="_blank" rel="noopener"><svg class="zi"><use href="#zap"/></svg><span>Falar no WhatsApp</span></a>
+</div></header>
+
+<style id="start-surgical-edits">
+/* Ajustes cirúrgicos preservando identidade #080b0c / #05090c + #a4f7b8 */
+.launch h1{font-size:clamp(54px,6.8vw,116px) !important;line-height:.99 !important}
+.launch .origin{font-size:clamp(13px,1.05vw,15px) !important}
+.launch .pitch{font-size:clamp(19px,1.75vw,24px) !important;max-width:min(50vw,610px) !important}
+.launch .actions a,.launch .actions .bt,.nav .bt{font-size:15px !important}
+
+/* Remove setas extras do menu e controles de cases */
+.nav .bt.zap span,.module-nav button:after,.actions a span[aria-hidden="true"],.demoLink span[aria-hidden="true"],.casebar,#prevCase,#nextCase{display:none !important}
+
+/* Trilho de clientes com arraste fluido */
+#logos{overflow-x:auto !important;scroll-snap-type:x proximity;cursor:grab;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#logos::-webkit-scrollbar{display:none}
+#logos:active{cursor:grabbing}
+#logos .lg{scroll-snap-align:start}
+
+/* Ícones contínuos da Constelação (Vega preservada) */
+#pulsar .tag svg path{stroke-dasharray:42;animation:srPulseWave 2.1s linear infinite}
+@keyframes srPulseWave{to{stroke-dashoffset:-84}}
+#orbita .tag svg ellipse{transform-origin:12px 12px;animation:srOrbitSpin 6.5s linear infinite}
+@keyframes srOrbitSpin{from{transform:rotate(-25deg)}to{transform:rotate(335deg)}}
+#polaris .tag svg{animation:srStarPulse 2.6s ease-in-out infinite}
+@keyframes srStarPulse{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(14deg)}}
+#tres .tag svg path{stroke-dasharray:18;animation:srTresSlow 5.4s ease-in-out infinite}
+@keyframes srTresSlow{0%{stroke-dashoffset:36}100%{stroke-dashoffset:0}}
+
+/* Órbita interativa + carteira R$ */
+.kval{display:inline-block;margin-top:4px;color:#6EE7B7;font:600 12px Sora,sans-serif}
+.kc[draggable="true"]{cursor:grab}
+.kc[draggable="true"]:active{cursor:grabbing;transform:scale(1.03)}
+.col.drop-over{outline:2px dashed #60A5FA;outline-offset:4px;background:rgba(96,165,250,.1) !important}
+.orb-wallet{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;padding:12px 14px;border-radius:10px;background:#0F1E2F;border:1px solid rgba(96,165,250,.35);font-size:13px;color:#B7C9E2}
+.orb-wallet b{color:#fff;font-family:Sora,sans-serif}
+.orb-wallet em{font-style:normal;color:#34D399;display:inline-block;transition:transform .25s}
+.orb-wallet em.bump{transform:scale(1.22)}
+
+/* Polaris: 3 painéis reais em transição */
+.polaris-deck{background:linear-gradient(155deg,#0d2b33,#0a1620) !important}
+.pol-slide{display:none;animation:srPolFade .45s ease both}
+.pol-slide.active{display:block}
+@keyframes srPolFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pol-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.pol-kpis div{background:#11262e;border:1px solid rgba(34,211,238,.22);border-radius:10px;padding:10px 12px}
+.pol-kpis b{display:block;font:700 clamp(15px,1.6vw,21px) Sora,sans-serif;color:#fff}
+.pol-kpis span{font-size:11px;color:#9FB7C0}
+.pol-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pol-slide h5{margin:0 0 8px;font:600 12.5px Sora,sans-serif;color:#D8EEF2}
+.pol-row{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:8px;font-size:11.5px;margin-bottom:7px;color:#C5D9DF}
+.pol-row u{display:block;height:8px;border-radius:99px;background:#0b1820;overflow:hidden}
+.pol-row i{display:block;height:100%;width:var(--w);background:var(--c);border-radius:99px;transform-origin:left;animation:srPolGrow .95s ease both}
+@keyframes srPolGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pol-row b{font:600 11.5px Inter,sans-serif;color:#fff;white-space:nowrap}
+.pol-split{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.pol-gender{display:flex;justify-content:space-between;font-size:11px;color:#B7CED4;margin-bottom:5px}
+.pol-gbar{height:8px;border-radius:99px;background:#1b313a;overflow:hidden;margin-bottom:10px}
+.pol-gbar i{display:block;height:100%;width:75%;background:#22D3EE}
+.pol-arow{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:11.5px;color:#D2E4E8}
+.pol-arow em{font-style:normal;padding:2px 7px;border-radius:99px;background:rgba(16,185,129,.18);color:#6EE7B7;font-weight:600}
+.pol-wbars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:122px;padding-top:16px}
+.pol-wbars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.pol-wbars i{width:100%;height:var(--h);border-radius:6px;background:linear-gradient(180deg,#8B5CF6,#22D3EE)}
+.pol-wbars .peak i{background:#10F59B;box-shadow:0 0 14px rgba(16,245,155,.55)}
+.pol-wbars b,.pol-wbars span{font-size:10px;color:#9AB3BA}
+.pol-wbars b{color:#fff}
+.pol-heat{display:grid;grid-template-columns:28px repeat(12,1fr);gap:3px;align-items:center;font-size:10px;color:#9AB3BA}
+.pol-heat i{display:block;height:14px;border-radius:3px;background:#142832}
+.pol-heat i.c1{background:#4C4B9E}.pol-heat i.c2{background:#7C5CFA}.pol-heat i.c3{background:#10F59B;box-shadow:0 0 8px rgba(16,245,155,.65)}
+.pol-hleg{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:11px;color:#9AB3BA}
+.pol-hleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.pol-hleg .c1{background:#4C4B9E}.pol-hleg .c2{background:#7C5CFA}.pol-hleg .c3{background:#10F59B}
+.pol-dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.pol-dots button{width:26px;height:6px;border:0;border-radius:99px;background:rgba(255,255,255,.22);cursor:pointer;padding:0}
+.pol-dots button[aria-current="true"]{background:#22D3EE;width:38px}
+
+/* Três Marias: badge vermelho 3, tremor, postando e gráfico rosa/laranja */
+.tres-btn{position:relative;border:0;cursor:pointer;padding:9px 18px;border-radius:10px;background:linear-gradient(120deg,#EC4899,#F97316);color:#fff;font:600 13.5px Inter,sans-serif;animation:srTresShake 2.8s ease-in-out infinite}
+.tres-badge{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;border-radius:99px;background:#EF4444;color:#fff;font:700 11px/20px Inter,sans-serif;text-align:center;box-shadow:0 0 0 2px #181120}
+@keyframes srTresShake{0%,86%,100%{transform:translateX(0)}89%{transform:translateX(-3px) rotate(-2deg)}92%{transform:translateX(3px) rotate(2deg)}95%{transform:translateX(-2px)}}
+.tres-bars{display:flex;align-items:flex-end;gap:8px;height:86px;margin-top:14px;padding-top:10px;border-bottom:1px solid rgba(249,115,22,.35)}
+.tres-bars i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#FBCFE8,#F9A8D4 45%,#F97316)}
+
+/* Vega: crítica com alerta e horário do Google */
+.vega-crit{position:relative;border-color:#F87171 !important;animation:srVegaWobble 3.4s ease-in-out infinite}
+.vega-alert{position:absolute;top:-9px;right:-9px;width:22px;height:22px;border-radius:50%;background:#EF4444;color:#fff;font:800 13px/22px Inter,sans-serif;text-align:center}
+@keyframes srVegaWobble{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-1.5deg)}88%{transform:rotate(1.5deg)}92%{transform:rotate(-1deg)}}
+.vega-hours{justify-content:space-between;border-color:rgba(52,211,153,.45) !important}
+
+/* Serviços: cards mais verticais e empilhados */
+#servicos .offer{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:22px !important}
+#servicos .offer article{flex-direction:column;min-height:290px;padding:28px 24px !important;border-radius:18px;border:1px solid rgba(164,247,184,.25) !important;background:#111918;box-shadow:10px 10px 0 -2px #0c1412,10px 10px 0 -1px rgba(164,247,184,.18)}
+@media(max-width:900px){#servicos .offer{grid-template-columns:1fr !important}}
+
+/* Como trabalhamos: mais quadrado, sequencial e pausado no último */
+#como .wrap{display:block !important}
+#como .road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+#como .road details{border:1px solid rgba(164,247,184,.25) !important;border-radius:12px;padding:20px;min-height:220px;background:#101917;opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+#como .road details.show{opacity:1;transform:none}
+@media(max-width:900px){#como .road{grid-template-columns:1fr}}
+
+/* Missão: cartas empilhadas estilo hero */
+#missao .ms-b{min-height:460px;padding:clamp(32px,5vw,72px) !important}
+#missao .ms-c{box-shadow:0 24px 50px -20px #000,-10px 8px 0 -4px rgba(255,255,255,.06)}
+
+/* Manifesto: sem 3D, só sombra */
+.mani .five svg{transform:none !important;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55)) !important}
+
+/* Contato: fala surgindo na rolagem + redes sociais por último abaixo do formulário */
+#contato .wrap{grid-template-columns:1fr !important;max-width:780px;margin:0 auto}
+#contato .cinfo{position:static !important;width:100% !important;height:auto !important;margin:24px 0 0 !important;display:flex !important;justify-content:center;flex-wrap:wrap;gap:14px}
+#contato .cinfo:before,#contato .cinfo:after{display:none !important}
+#contato .cinfo a{position:static !important;animation:none !important}
+.helloStart{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.helloStart.in{opacity:1;transform:none}
+</style>
+
+<div aria-hidden="true" id="veil40"></div><div aria-hidden="true" id="fly40"><b>+40</b><span>clientes em todo o país</span></div><main id="topo">
+<!-- ... existing code ... -->
+      <article class="sys product product--orbita" id="orbita" style="--k:#60A5FA"><div><span class="tag"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"/></svg></i>CRM</span><h3>Órbita</h3><p class="product-promise">O funil inteiro, sem perder nenhum lead.</p><p class="why">✦ Tudo o que gira em torno do seu cliente, em um só lugar.</p><p class="lead" style="margin-top:14px">O quadro com todos os contatos, de todos os anúncios e canais. Sua equipe vê em que etapa cada pessoa está e conversa por ali mesmo.</p><ul><li>Leads organizados por etapa, com quem está atendendo: IA ou equipe</li><li>Responda pelo próprio CRM: texto, áudio e arquivos, sem trocar de tela</li><li>Deixe instruções para a IA e combinados com o cliente</li><li>Retornos e agendamentos com aviso na hora certa</li></ul><a class="demoLink" target="_blank" rel="noopener" href="https://wa.me/5519986014735?text=Ol%C3%A1%2C%20START%21%20Vi%20o%20sistema%20%C3%93rbita%20no%20site.%20Podem%20me%20mostrar%20como%20usar%20o%20sistema%20para%20organizar%20os%20leads%20da%20minha%20equipe%3F"><svg class="zi" aria-hidden="true"><use href="#zap"/></svg>Quero conhecer o Órbita <span aria-hidden="true">↗</span></a></div><div class="product-visual"><div class="visual-note">Arraste um lead para avançar no funil</div><div class="mock"><div class="mbar"><span class="dot"></span><b>Órbita</b> · Quadro de leads</div><div class="kb" id="orbitaKb"><div class="col" data-col="novos"><h4>Novos <span>2</span></h4><div class="kc" draggable="true" data-val="4500"><b>Rafael Costa</b><span>Anúncio · Implantes</span><small class="kval">R$ 4.500</small><br><em class="pill">Em atendimento</em></div><div class="kc" draggable="true" data-val="2200"><b>Juliana M.</b><span>Instagram · Direct</span><small class="kval">R$ 2.200</small><br><em class="pill">Em atendimento</em></div></div><div class="col" data-col="negociando"><h4>Negociando <span>2</span></h4><div class="kc" draggable="true" data-val="6800"><b>Marina Souza</b><span>Orçamento enviado</span><small class="kval">R$ 6.800</small><br><em class="pill eq">Equipe conduz</em></div><div class="kc" draggable="true" data-val="3400"><b>Paulo H.</b><span>Retorno amanhã 10h</span><small class="kval">R$ 3.400</small></div></div><div class="col" data-col="fechado"><h4>Fechado <span>1</span></h4><div class="kc ok" draggable="true" data-val="8900"><b>Ana Lima</b><span>Contrato fechado ✓</span><small class="kval">R$ 8.900</small></div></div></div><div class="orb-wallet" aria-live="polite"><span>Arraste um card para o funil</span><b>Carteira fechada: <em id="walletTotal">R$ 8.900</em></b></div></div><div class="product-flow" aria-label="Fluxo de trabalho"><span>Novo contato</span><i aria-hidden="true">→</i><span>Em negociação</span><i aria-hidden="true">→</i><span>Fechado</span></div></div></article>
+
+      <article class="sys product product--polaris" id="polaris" style="--k:#22D3EE"><div><span class="tag"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" stroke-width="1.2"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg></i>Insights</span><h3>Polaris</h3><p class="product-promise">Veja o que o investimento realmente entrega.</p><p class="why">✦ A estrela que mostra o caminho.</p><p class="lead" style="margin-top:14px">Os números dos seus anúncios e redes, explicados de um jeito que qualquer pessoa entende. Sem planilha, sem mistério.</p><ul><li>Quanto foi investido, quantos contatos vieram e quanto custou cada um</li><li>Faturamento, ROAS dos anúncios e procedimentos com maior retorno</li><li>Público por gênero, faixa etária e mapa de calor por horário</li><li>Instagram, Facebook e perfil do Google no mesmo relatório</li></ul><a class="demoLink" target="_blank" rel="noopener" href="https://wa.me/5519986014735?text=Ol%C3%A1%2C%20START%21%20Vi%20o%20sistema%20Polaris%20no%20site.%20Podem%20me%20mostrar%20como%20usar%20o%20sistema%20para%20acompanhar%20o%20desempenho%20das%20campanhas%3F"><svg class="zi" aria-hidden="true"><use href="#zap"/></svg>Quero ver o Polaris <span aria-hidden="true">↗</span></a></div><div class="product-visual"><div class="mock polaris-deck" id="polarisDeck"><div class="mbar"><span class="dot"></span><b>Polaris</b> · <span id="polarisTabTitle">Faturamento &amp; ROAS</span></div><div class="pol-slide active" data-title="Faturamento &amp; ROAS"><div class="pol-kpis"><div><b>R$ 46.936</b><span>44 fechamentos</span></div><div><b>10,2×</b><span>ROAS Meta</span></div><div><b>31,4×</b><span>ROAS total · 21 agend.</span></div></div><div class="pol-cols"><div><h5>De onde veio o faturamento</h5><div class="pol-row"><span>Indicação</span><u><i style="--w:100%;--c:#10B981"></i></u><b>R$ 21.911</b></div><div class="pol-row"><span>Anúncios Meta</span><u><i style="--w:70%;--c:#10B981"></i></u><b>R$ 15.256</b></div><div class="pol-row"><span>WhatsApp</span><u><i style="--w:24%;--c:#10B981"></i></u><b>R$ 5.140</b></div><div class="pol-row"><span>Presencial</span><u><i style="--w:21%;--c:#10B981"></i></u><b>R$ 4.549</b></div></div><div><h5>Procedimentos</h5><div class="pol-row"><span>Protocolo Sup.</span><u><i style="--w:100%;--c:#8B5CF6"></i></u><b>R$ 15.500</b></div><div class="pol-row"><span>Restauração 3F</span><u><i style="--w:69%;--c:#8B5CF6"></i></u><b>R$ 10.700</b></div><div class="pol-row"><span>Profilaxia Plus</span><u><i style="--w:43%;--c:#8B5CF6"></i></u><b>R$ 6.662</b></div><div class="pol-row"><span>Aparelho Fixo</span><u><i style="--w:18%;--c:#8B5CF6"></i></u><b>R$ 2.844</b></div></div></div></div><div class="pol-slide" data-title="Público &amp; Dias da semana"><div class="pol-split"><div><h5>Quem mais entrou em contato</h5><div class="pol-gender"><span>Mulheres <b>75%</b> · R$ 16,32</span><span>Homens <b>25%</b> · R$ 28,61</span></div><div class="pol-gbar"><i></i></div><div class="pol-arow"><span>65+ anos · 42 contatos</span><em>R$ 12,94</em></div><div class="pol-arow"><span>55–64 anos · 13 contatos</span><em>R$ 17,64</em></div><div class="pol-arow"><span>25–34 anos · 10 contatos</span><em>R$ 22,47</em></div><div class="pol-arow"><span>35–44 anos · 6 contatos</span><em>R$ 35,04</em></div></div><div><h5>Dias com mais contatos</h5><div class="pol-wbars"><div style="--h:28%"><b>6</b><i></i><span>Seg</span></div><div style="--h:57%"><b>12</b><i></i><span>Ter</span></div><div class="peak" style="--h:100%"><b>21</b><i></i><span>Qua</span></div><div style="--h:76%"><b>16</b><i></i><span>Qui</span></div><div style="--h:48%"><b>10</b><i></i><span>Sex</span></div><div style="--h:19%"><b>4</b><i></i><span>Sáb</span></div><div style="--h:38%"><b>8</b><i></i><span>Dom</span></div></div></div></div></div><div class="pol-slide" data-title="Dia da semana × horário"><h5>Dia da semana × horário</h5><div class="pol-heat" id="polHeat"></div><div class="pol-hleg"><span><i class="c1"></i>poucos</span><span><i class="c2"></i>muitos</span><span><i class="c3"></i>picos (Ter 17h, Qua 7h, Qui 14h)</span></div></div><div class="pol-dots" id="polDots"><button type="button" aria-label="Tela 1" aria-current="true"></button><button type="button" aria-label="Tela 2"></button><button type="button" aria-label="Tela 3"></button></div></div><div class="product-flow" aria-label="Fluxo de trabalho"><span>Investimento</span><i aria-hidden="true">→</i><span>Contatos</span><i aria-hidden="true">→</i><span>Custo por contato</span></div></div></article>
+
+      <article class="sys product product--tres" id="tres" style="--k:#EC4899"><div><span class="tag"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="16" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="8" r="2"/><path d="M6.8 15 10.2 13M13.8 11l3.4-2" stroke-dasharray="1.5 1.5"/></svg></i>Posts</span><h3>Três Marias</h3><p class="product-promise">Do planejamento à publicação.</p><p class="why">✦ Três estrelas que nunca estão desalinhadas.</p><p class="lead" style="margin-top:14px">Criar, aprovar e postar. O calendário de conteúdo do seu negócio, com aprovação pelo celular e publicação no horário certo.</p><ul><li>Calendário com todos os posts do mês</li><li>Você aprova ou pede ajuste com um toque</li><li>Publicação automática no Instagram e no Facebook</li><li>Tudo registrado: o que foi pedido, aprovado e publicado</li></ul><a class="demoLink" target="_blank" rel="noopener" href="https://wa.me/5519986014735?text=Ol%C3%A1%2C%20START%21%20Vi%20o%20sistema%20Tr%C3%AAs%20Marias%20no%20site.%20Podem%20me%20mostrar%20como%20usar%20o%20sistema%20para%20planejar%20e%20aprovar%20posts%3F"><svg class="zi" aria-hidden="true"><use href="#zap"/></svg>Quero conhecer o Três Marias <span aria-hidden="true">↗</span></a></div><div class="product-visual"><div class="visual-note">Calendário editorial e alcance</div><div class="mock"><div class="mbar"><span class="dot"></span><b>Três Marias</b> · Dezembro</div><div class="cal"><div class="post"><span>seg 02 · publicado</span></div><div class="post"><span>qua 04 · agendado</span></div><div class="post"><span>sex 06 · agendado</span></div><div class="post"><span id="tresStatus">seg 09 · aprovar</span></div></div><div class="aprova" id="tresAprova"><span id="tresTxt">3 posts esperando a sua aprovação</span><button type="button" class="tres-btn" id="tresBtn">Aprovar <b class="tres-badge" id="tresBadge">3</b></button></div><div class="tres-bars" aria-label="Alcance dos posts"><i style="height:36%"></i><i style="height:52%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:84%"></i><i style="height:96%"></i></div></div><div class="product-flow" aria-label="Fluxo de trabalho"><span>Planejar</span><i aria-hidden="true">→</i><span>Aprovar</span><i aria-hidden="true">→</i><span>Publicar</span></div></div></article>
+
+      <article class="sys product product--vega" id="vega" style="--k:#A78BFA"><div><span class="tag"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 3v3M17.5 4.5h3"/></svg></i>Comentários com IA</span><h3>Vega</h3><p class="product-promise">Cada comentário é uma oportunidade.</p><p class="why">✦ Uma das estrelas mais brilhantes do céu.</p><p class="lead" style="margin-top:14px">Veja o que estão falando. A Vega responde os comentários dos seus posts e anúncios e cuida das avaliações do Google.</p><ul><li>Responde comentários do Instagram e do Facebook no tom da marca</li><li>Palavras-chave que levam a pessoa para o direct com a mensagem certa</li><li>Críticas vão direto para a equipe, antes de virarem problema</li><li>Responde as avaliações do perfil do Google</li></ul><a class="demoLink" target="_blank" rel="noopener" href="https://wa.me/5519986014735?text=Ol%C3%A1%2C%20START%21%20Vi%20o%20sistema%20Vega%20no%20site.%20Podem%20me%20mostrar%20como%20usar%20o%20sistema%20para%20gerenciar%20coment%C3%A1rios%20e%20avalia%C3%A7%C3%B5es%3F"><svg class="zi" aria-hidden="true"><use href="#zap"/></svg>Quero ver a Vega em ação <span aria-hidden="true">↗</span></a></div><div class="product-visual"><div class="visual-note">Gestão de reputação e alertas</div><div class="mock"><div class="mbar"><span class="dot"></span><b>Vega</b> · Comentários de hoje</div><div class="cm"><b>@carla.r</b><p>Vocês atendem sábado? 😍</p></div><div class="rp"><b>Resposta da Vega · em 40 s</b><p>Atendemos sim, Carla! Sábado das 8h às 12h. Te chamei no direct com os horários 💜</p></div><div class="cm vega-crit"><span class="vega-alert" aria-hidden="true">!</span><b>@marcos.s · Crítica detectada</b><p>Demorei para ser atendido hoje cedo.</p></div><div class="gg vega-hours"><span class="st">★★★★★</span><span id="vegaHour">Seg–Sex: 08:00 às 18:00</span></div></div><div class="product-flow" aria-label="Fluxo de trabalho"><span>Monitorar</span><i aria-hidden="true">→</i><span>Responder</span><i aria-hidden="true">→</i><span>Encaminhar</span></div></div></article>
+<!-- ... existing code ... -->
+<!-- START v3 js -->
+<script>(function(){
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var D=document,$=function(s,r){return(r||D).querySelector(s)},$$=function(s,r){return[].slice.call((r||D).querySelectorAll(s))};
+var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+var safe=function(f){try{f()}catch(e){console.warn('START v3',e)}};
+var brl=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
+function count(el,to,fmt,ms){var id=el._c=(el._c||0)+1,t0=performance.now();var f=function(n){if(el._c!==id)return;var p=Math.max(0,Math.min(1,(n-t0)/ms)),e=1-Math.pow(1-p,4);el.textContent=fmt(p<1?to*e:to);if(p<1)requestAnimationFrame(f)};f(t0)}
+function once(el,fn,th){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();fn(el)}})},{threshold:th||.25});io.observe(el)}
+function seen(el,fn,th){new IntersectionObserver(function(es){es.forEach(function(e){fn(e.isIntersecting)})},{threshold:th||.2}).observe(el)}
+function cena(el,reset,fn,pausa,max){var tk=0;reset();seen(el,function(v){tk++;if(!v)return;var t=tk;var w=function(ms){return wait(ms).then(function(){if(t!==tk)throw 0})};(async function(){try{for(var n=0;n<(max||6);n++){reset();await w(500);await fn(w);if(n<(max||6)-1)await w(pausa||4500)}}catch(e){if(e!==0)console.warn('START v3',e)}})()},.3)}
+function digita(el){var s=D.createElement('span');s.className='mc';while(el.firstChild)s.appendChild(el.firstChild);el.appendChild(s);var i=D.createElement('span');i.className='ty';i.setAttribute('aria-hidden','true');i.innerHTML='<s></s><s></s><s></s>';el.appendChild(i)}
+safe(function(){var F={'18,5':[18.5,function(v){return v.toFixed(1).replace('.',',')}],'+40':[40,function(v){return'+'+Math.round(v)}],'+R$ 100 mil':[100,function(v){return'+R$ '+Math.round(v)+' mil'}],'+R$ 1 milhão':[1000,function(v){return v>=999.5?'+R$ 1 milhão':'+R$ '+Math.round(v)+' mil'}]};
+$$('.num b').forEach(function(b,i){var f=F[b.textContent.replace(/\s+/g,' ').trim()];if(!f)return;b.textContent=f[1](0);once(b,function(){count(b,f[0],f[1],1900+i*250)},.5)})});
+})();</script>
+<!-- START v4 js -->
+<script>(function(){
+var $=function(i){return document.getElementById(i)},F=$('fnl');if(!F)return;
+var brl=function(v,d){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:d||0,maximumFractionDigits:d||0})},num=function(v){return Math.round(v).toLocaleString('pt-BR')};
+var E=[['Contatos','#22D3EE'],['Atendidos','#34D399'],['Agendados','#60A5FA'],['Vendas','#A78BFA']];
+F.innerHTML=E.map(function(e){return'<div class="fl" style="--k:'+e[1]+';--w:100%"><span>'+e[0]+'</span><b>0</b></div>'}).join('');
+var fl=[].slice.call(F.children),cur={},calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function vai(k,el,to,fmt){var de=cur[k]||0,id=el._v=(el._v||0)+1,t0=performance.now();cur[k]=to;if(calmo){el.textContent=fmt(to);return}(function f(n){if(el._v!==id)return;var p=Math.max(0,Math.min(1,(n-t0)/550)),e=1-Math.pow(1-p,3);el.textContent=fmt(p<1?de+(to-de)*e:to);if(p<1)requestAnimationFrame(f)})(t0)}
+var ids=['cI','cC','cA','cG','cF','cT'],out={cI:['oI',function(v){return brl(v)}],cC:['oC',function(v){return brl(v)}],cA:['oA',function(v){return v+'%'}],cG:['oG',function(v){return v+'%'}],cF:['oF',function(v){return v+'%'}],cT:['oT',function(v){return brl(v)}]};
+function calc(){var v={};ids.forEach(function(i){var e=$(i);v[i]=+e.value;e.style.setProperty('--p',((e.value-e.min)/(e.max-e.min)*100)+'%');$(out[i][0]).textContent=out[i][1](v[i])});
+var a=v.cI/v.cC,b=a*v.cA/100,c=b*v.cG/100,d=c*v.cF/100,f=d*v.cT,q=[a,b,c,d];
+fl.forEach(function(x,i){x.style.setProperty('--w',Math.max(34,Math.sqrt(q[i]/a)*100)+'%');vai('f'+i,x.lastChild,q[i],num)});
+vai('F',$('rF'),f,function(x){return brl(x)});vai('R',$('rR'),f/v.cI,function(x){return brl(x,2)});vai('C',$('rC'),d>0?v.cI/d:0,function(x){return brl(x)});
+var tx=[['no atendimento',v.cA,80,1,'Responder na hora, inclusive à noite e no fim de semana, costuma recuperar esses contatos.'],['no agendamento',v.cG,50,2,'Roteiro de conversa e retomada de quem parou de responder ajudam a agendar mais.'],['no fechamento',v.cF,40,3,'Vale rever a qualidade do contato e a forma de apresentar a proposta.']].sort(function(x,y){return x[1]/x[2]-y[1]/y[2]})[0],ok=tx[1]>=tx[2];
+fl.forEach(function(x,i){x.classList.toggle('gar',!ok&&i===tx[3])});
+$('rD').textContent=ok?'As três etapas estão equilibradas nesta simulação. O próximo passo é crescer o investimento com controle.':'O maior espaço para crescer está '+tx[0]+'. '+tx[4];
+$('cZap').href='https://wa.me/5519986014735?text='+encodeURIComponent('Olá, START! Usei a calculadora do site e quero melhorar meus números.\n\nInvestimento: '+brl(v.cI)+'\nCusto por contato: '+brl(v.cC)+'\nAtendidos: '+v.cA+'%\nAgendam: '+v.cG+'%\nCompram: '+v.cF+'%\nValor médio: '+brl(v.cT))}
+ids.forEach(function(i){$(i).addEventListener('input',calc)});
+var ja=false;if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!ja){ja=true;o.disconnect();cur={};calc()}},{threshold:.2}).observe(F)}calc();
+})();</script>
+
+<script id="start-surgical-js">
+(() => {
+  // 3. Arraste fluido nos clientes
+  const rail = document.getElementById('logos');
+  if (rail) {
+    let down = false, startX = 0, sLeft = 0;
+    rail.addEventListener('pointerdown', e => { down = true; startX = e.pageX - rail.offsetLeft; sLeft = rail.scrollLeft; });
+    window.addEventListener('pointerup', () => down = false);
+    rail.addEventListener('pointermove', e => {
+      if (!down) return;
+      e.preventDefault();
+      rail.scrollLeft = sLeft - (e.pageX - rail.offsetLeft - startX) * 1.35;
+    });
+  }
+
+  // 5. Órbita interativa + carteira R$
+  const kb = document.getElementById('orbitaKb');
+  if (kb) {
+    const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    let dragged = null;
+    const recalc = () => {
+      let total = 0;
+      kb.querySelectorAll('.col').forEach(col => {
+        const cards = col.querySelectorAll('.kc');
+        col.querySelector('h4 span').textContent = cards.length;
+        if (col.dataset.col === 'fechado') cards.forEach(c => total += Number(c.dataset.val || 0));
+      });
+      const el = document.getElementById('walletTotal');
+      if (el) { el.textContent = brl(total); el.classList.add('bump'); setTimeout(() => el.classList.remove('bump'), 320); }
+    };
+    kb.querySelectorAll('.kc').forEach(c => {
+      c.addEventListener('dragstart', () => { dragged = c; c.style.opacity = '.55'; });
+      c.addEventListener('dragend', () => { c.style.opacity = ''; dragged = null; kb.querySelectorAll('.col').forEach(x => x.classList.remove('drop-over')); });
+    });
+    kb.querySelectorAll('.col').forEach(col => {
+      col.addEventListener('dragover', e => { e.preventDefault(); col.classList.add('drop-over'); });
+      col.addEventListener('dragleave', () => col.classList.remove('drop-over'));
+      col.addEventListener('drop', e => {
+        e.preventDefault(); col.classList.remove('drop-over');
+        if (!dragged) return;
+        col.appendChild(dragged);
+        dragged.classList.toggle('ok', col.dataset.col === 'fechado');
+        recalc();
+      });
+    });
+    recalc();
+  }
+
+  // 6. Polaris: heatmap + transição automática entre os 3 painéis
+  const heat = document.getElementById('polHeat');
+  if (heat) {
+    const days = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+    const map = [
+      [0,1,0,1,1,1,0,0,0,1,1,0],
+      [0,0,0,1,1,1,2,0,2,0,3,0],
+      [1,0,1,3,1,2,2,2,1,1,2,2],
+      [0,0,0,1,1,1,2,1,3,1,2,1],
+      [0,0,0,0,0,0,1,1,2,1,1,3],
+      [0,0,0,0,0,1,1,0,1,0,1,0],
+      [0,0,0,0,0,1,0,0,1,2,2,0]
+    ];
+    days.forEach((d, r) => {
+      const lbl = document.createElement('span'); lbl.textContent = d; heat.appendChild(lbl);
+      map[r].forEach(lvl => { const cell = document.createElement('i'); if (lvl) cell.className = 'c' + lvl; heat.appendChild(cell); });
+    });
+  }
+  const deck = document.getElementById('polarisDeck');
+  if (deck) {
+    const slides = [...deck.querySelectorAll('.pol-slide')], dots = [...deck.querySelectorAll('#polDots button')], title = document.getElementById('polarisTabTitle');
+    let idx = 0, vis = false;
+    const show = n => {
+      idx = n % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      dots.forEach((b, i) => b.setAttribute('aria-current', i === idx));
+      if (title) title.textContent = slides[idx].dataset.title;
+    };
+    dots.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { threshold: .25 }).observe(deck);
+    setInterval(() => { if (vis && !document.hidden) show(idx + 1); }, 4200);
+  }
+
+  // 7. Três Marias: 3 -> 1 -> Postando... -> Publicado
+  const tBtn = document.getElementById('tresBtn'), tBadge = document.getElementById('tresBadge'), tTxt = document.getElementById('tresTxt'), tStatus = document.getElementById('tresStatus');
+  if (tBtn) {
+    let left = 3;
+    tBtn.addEventListener('click', () => {
+      if (left > 1) { left--; tBadge.textContent = left; tTxt.textContent = left + ' posts esperando a sua aprovação'; return; }
+      if (tBadge) tBadge.style.display = 'none';
+      tBtn.style.animation = 'none';
+      tBtn.textContent = 'Postando...';
+      if (tTxt) tTxt.textContent = 'Publicando no Instagram e Facebook';
+      if (tStatus) tStatus.textContent = 'seg 09 · postando';
+      setTimeout(() => {
+        tBtn.textContent = 'Publicado ✓';
+        if (tTxt) tTxt.textContent = 'Tudo no ar!';
+        if (tStatus) tStatus.textContent = 'seg 09 · publicado';
+      }, 1800);
+    });
+  }
+
+  // 8. Vega: horário do Google
+  const vHour = document.getElementById('vegaHour');
+  if (vHour) {
+    const st = ['Seg–Sex: 08:00 às 18:00', 'Editando horário no Google...', 'Seg–Sex: 08:00 às 19:00 · Sáb: 08:00 às 12:00 ✓'];
+    let i = 0; setInterval(() => { i = (i + 1) % st.length; vHour.textContent = st[i]; }, 2800);
+  }
+
+  // 10. Como trabalhamos: sequencial e pausado no último
+  const como = document.getElementById('como');
+  if (como) {
+    const items = [...como.querySelectorAll('.road details')];
+    const io = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      items.forEach((d, i) => setTimeout(() => { items.forEach(x => x.open = false); d.classList.add('show'); d.open = true; }, i * 1100));
+    }, { threshold: .25 });
+    io.observe(como);
+  }
+
+  // 13. Mensagem na rolagem + redes sociais por último abaixo do form
+  const form = document.getElementById('form'), cinfo = document.querySelector('#contato .cinfo'), hello = document.querySelector('.helloStart');
+  if (form && cinfo) form.parentNode.appendChild(cinfo);
+  if (hello) {
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { hello.classList.add('in'); io.disconnect(); } }, { threshold: .4 });
+    io.observe(hello);
+  }
+})();
+</script>
+<!-- ... existing code ... -->
